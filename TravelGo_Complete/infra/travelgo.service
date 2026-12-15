@@ -1,0 +1,15 @@
+[Unit]
+Description=TravelGo Flask application
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/travelgo
+EnvironmentFile=/opt/travelgo/.env
+ExecStart=/opt/travelgo/.venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 run:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
